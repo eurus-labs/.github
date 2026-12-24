@@ -29,7 +29,8 @@ Name branches `<type>/<area>-<outcome>` in lowercase kebab-case, where `<type>` 
   email: these repositories are public.
 - You are the author of what you submit, whatever tools helped you write it. Do not add AI or tool
   attribution: no tool `Co-Authored-By` trailers, session links or "Generated with" footers. Naming the
-  model in the pull request's "Plan and model" section is a record of the work and is allowed.
+  model in the pull request's "Plan and model" section, as `Coder: <model>`, is a record of the work and
+  is allowed.
 
 ## Pull requests
 

@@ -5,6 +5,7 @@ Usage: check_layout.py [ROOT]. Prints every problem and exits 1, or prints OK.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -23,6 +24,7 @@ REQUIRED = FORMS + (
     "profile/README.md",
     "renovate-config.json",
 )
+FIELD_TYPES = ("checkboxes", "dropdown", "input", "markdown", "textarea", "upload")
 
 
 def check(root):
@@ -45,6 +47,9 @@ def check(root):
         if path.stem == "config":  # the template chooser's settings, not a form
             continue
         label = path.relative_to(root).as_posix()
+        if not path.is_file():
+            problems.append(f"{label}: not a file")
+            continue
         try:
             form = yaml.safe_load(path.read_text(encoding="utf-8"))
         except (ValueError, yaml.YAMLError) as error:
@@ -68,10 +73,21 @@ def check(root):
         for item in body:
             if not isinstance(item, dict):
                 problems.append(f"{label}: a body item is not a field")
-            elif "id" in item:
-                if str(item["id"]) in ids:
-                    problems.append(f"{label}: id used twice: {item['id']}")
-                ids.add(str(item["id"]))
+                continue
+            kind = item.get("type")
+            if kind not in FIELD_TYPES:
+                problems.append(f"{label}: unknown field type: {kind}")
+            attributes = item.get("attributes")
+            text = attributes.get("label") if isinstance(attributes, dict) else None
+            if kind != "markdown" and not (isinstance(text, str) and text.strip()):
+                problems.append(f"{label}: a field has no label")
+            if "id" in item:
+                key = str(item["id"])
+                if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
+                    problems.append(f"{label}: bad id: {key}")
+                if key in ids:
+                    problems.append(f"{label}: id used twice: {key}")
+                ids.add(key)
     return problems
 
 

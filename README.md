@@ -7,13 +7,16 @@ Organization-wide defaults for [eurus-labs](https://github.com/eurus-labs).
 | [`profile/README.md`](profile/README.md) | Shows it on the organization's profile page. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Links it from new issues and pull requests in every repository without its own. |
 | [`SECURITY.md`](SECURITY.md) | Uses it as the security policy of every repository without its own. |
-| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | Offers these issue forms in every repository without its own `ISSUE_TEMPLATE` folder. |
-| [`.github/pull_request_template.md`](.github/pull_request_template.md) | Pre-fills new pull requests in every repository without its own template. |
-| [`.github/workflows/commits.yml`](.github/workflows/commits.yml) | Reusable check that repositories call: Conventional Commits, no AI or tool attribution, GitHub no-reply identities. Tag releases `v1`, `v1.1.0`… |
-| [`renovate-config.json`](renovate-config.json) | Shared Renovate preset: opens a pull request in each repository when Template publishes a new tag (`"extends": ["github>eurus-labs/.github:renovate-config"]`). |
+| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | Offers these issue forms (bug report, feature request, agent task) in every repository without its own `ISSUE_TEMPLATE` folder. |
+| [`pull_request_template.md`](pull_request_template.md) | Pre-fills new pull requests in every repository without its own template. |
+| [`.github/workflows/commits.yml`](.github/workflows/commits.yml) | Reusable check: Conventional Commits, no AI or tool attribution, GitHub no-reply identities. A repository needs a `v1` tag to call it, and no tag exists yet. |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Checks this repository's own pull requests and reports the required `verify` check. |
+| [`.github/scripts/check_layout.py`](.github/scripts/check_layout.py) | Nothing by itself: `ci.yml` runs it to check that each default file is where GitHub reads it and can be parsed. |
+| [`renovate-config.json`](renovate-config.json) | Nothing: a shared Renovate preset, prepared but not in use. |
 
 A repository's own file always wins: these defaults only fill gaps. Skills, for example, has its own
 `CONTRIBUTING.md`, so the one here does not apply there.
 
-Agent instructions are not inherited from this repository. Repositories get the shared rules from
-[Template](https://github.com/eurus-labs/Template) through Copier, and Renovate keeps them current.
+Agent instructions are not inherited from this repository. A repository made from
+[Template](https://github.com/eurus-labs/Template) gets one copy of the shared rules, once. No repository
+gets updates from Template by Copier or Renovate today.

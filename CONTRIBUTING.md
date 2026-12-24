@@ -8,6 +8,8 @@ This guide applies to every eurus-labs repository that has no `CONTRIBUTING.md` 
 - For a small fix, open a pull request directly.
 - For anything larger (a new feature, a changed behavior, a refactor across files), open an issue first
   so the approach can be agreed before you spend time on it.
+- To give one piece of work to an agent or a person, maintainers use the **Agent task** issue form. An
+  agent starts an issue only when a maintainer opened it or assigned it.
 - To report a vulnerability, do not open an issue: follow [SECURITY.md](SECURITY.md).
 
 ## Branches
@@ -26,7 +28,8 @@ Name branches `<type>/<area>-<outcome>` in lowercase kebab-case, where `<type>` 
 - Commit with your GitHub no-reply address (`<id>+<login>@users.noreply.github.com`), not a private
   email: these repositories are public.
 - You are the author of what you submit, whatever tools helped you write it. Do not add AI or tool
-  attribution: no tool `Co-Authored-By` trailers, session links or "Generated with" footers.
+  attribution: no tool `Co-Authored-By` trailers, session links or "Generated with" footers. Naming the
+  model in the pull request's "Plan and model" section is a record of the work and is allowed.
 
 ## Pull requests
 

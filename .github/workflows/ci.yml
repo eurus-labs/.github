@@ -1,0 +1,47 @@
+name: ci
+
+# Checks this repository's own pull requests. The `verify` job is the one check the
+# branch ruleset requires.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  commits:
+    uses: ./.github/workflows/commits.yml
+
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyyaml==6.0.3
+
+      - name: Test the layout check
+        run: python3 .github/scripts/test_check_layout.py
+
+      - name: Check that the default files are where GitHub reads them
+        run: python3 .github/scripts/check_layout.py
+
+  # always(): a skipped required check counts as passing, so this job must run and fail
+  # when anything above fails. Only `commits` may be skipped: Dependabot is exempt there.
+  verify:
+    if: always()
+    needs: [commits, layout]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every required job passed
+        env:
+          COMMITS: ${{ needs.commits.result }}
+          LAYOUT: ${{ needs.layout.result }}
+        run: |
+          echo "commits: $COMMITS, layout: $LAYOUT"
+          case "$COMMITS" in success|skipped) ;; *) exit 1 ;; esac
+          [ "$LAYOUT" = success ]

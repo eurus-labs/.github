@@ -1,0 +1,33 @@
+name: Agent task
+description: For maintainers. Gives one piece of work to any agent or person.
+title: "[Agent task] "
+projects: ["eurus-labs/2"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What must be true when this is done, and why. One result per issue.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: >-
+        Checks with a clear yes or no: a command, a test, or what a person will see. Include one
+        failure case.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limits
+      description: What must not change, what is out of scope, and when to stop and ask.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Links to the plan, the files and earlier decisions. No secrets or private data.

@@ -9,11 +9,9 @@ name: commits
 #
 # and keep their own `verify` job with `needs: [commits, ...]`: a called workflow's
 # checks are named "<caller job> / <job>", so the gate must live in the caller for the
-# ruleset to keep requiring a plain "verify". It also runs on this repository's own PRs.
+# ruleset to keep requiring a plain "verify". This repository's own ci.yml calls it too.
 on:
   workflow_call:
-  pull_request:
-    types: [opened, edited, reopened, synchronize]
 
 permissions:
   contents: read

@@ -17,6 +17,8 @@ Organization-wide defaults for [eurus-labs](https://github.com/eurus-labs).
 A repository's own file always wins: these defaults only fill gaps. Skills, for example, has its own
 `CONTRIBUTING.md`, so the one here does not apply there.
 
-Agent instructions are not inherited from this repository. A repository made from
-[Template](https://github.com/eurus-labs/Template) gets one copy of the shared rules, once. No repository
-gets updates from Template by Copier or Renovate today.
+Agent instructions are not inherited from this repository. A repository started with
+`copier copy gh:eurus-labs/Template <dir>` takes later
+[Template](https://github.com/eurus-labs/Template) releases with `copier update`, run by a person or an
+agent and reviewed as a pull request. A repository made earlier or with "Use this template" gets no
+updates. Renovate is not in use.
